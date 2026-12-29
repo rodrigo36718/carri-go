@@ -48,9 +48,6 @@ const Registrarse = (props) => {
           apellido,
           email,
           password,
-          rol,
-          modalidad_delivery: rol === "repartidor" ? modalidadDelivery : false,
-          modalidad_encargos: rol === "repartidor" ? modalidadEncargos : false,
         }),
       });
 

@@ -4,6 +4,7 @@ var usuariosModel = require('../models/usuariosModel');
 var productosModel = require('../models/productosModel');
 var serviciosModel = require('../models/serviciosModel');
 var jwt = require('jsonwebtoken');
+var solicitudesModel = require('../models/solicitudesModel');
 
 // ======================
 // MIDDLEWARE DE AUTH
@@ -30,7 +31,7 @@ function verificarToken(req, res, next) {
 // ======================
 router.post('/register', async (req, res) => {
   try {
-    const { nombre, apellido, email, password, telefono, rol, modalidad_delivery, modalidad_encargos } = req.body;
+    const { nombre, apellido, email, password, telefono } = req.body;
 
     if (!nombre || !apellido || !email || !password) {
       return res.status(400).json({ error: true, message: 'Faltan datos obligatorios' });
@@ -47,15 +48,15 @@ router.post('/register', async (req, res) => {
       email,
       password,
       telefono,
-      rol: rol || 'cliente',
-      modalidad_delivery: modalidad_delivery || false,
-      modalidad_encargos: modalidad_encargos || false
+      rol: 'cliente',
+      modalidad_delivery: false,
+      modalidad_encargos: false,
     });
 
     res.status(201).json({
       error: false,
       message: 'Usuario registrado correctamente',
-      usuario: nuevoUsuario
+      usuario: nuevoUsuario,
     });
   } catch (error) {
     console.log(error);
